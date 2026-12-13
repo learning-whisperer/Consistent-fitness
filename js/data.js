@@ -5,6 +5,7 @@ export const EX = {
   pushups:   { id: 'pushups',   name: 'Push-ups',          unit: 'reps',    starter: 8,  how: 'Hands under shoulders, body in one line, chest to a fist off the floor.' },
   squats:    { id: 'squats',    name: 'Squats',            unit: 'reps',    starter: 15, how: 'Feet shoulder width, sit back and down until thighs are level, stand tall.' },
   plank:     { id: 'plank',     name: 'Plank',             unit: 'seconds', starter: 30, how: 'Forearms down, ribs tucked, squeeze everything. No sagging.' },
+  dips:      { id: 'dips',      name: 'Chair dips',        unit: 'reps',    starter: 8,  how: 'Hands on a chair or bed edge behind you, lower until elbows hit ninety degrees, press up.' },
   lunges:    { id: 'lunges',    name: 'Lunges',            unit: 'reps',    starter: 12, how: 'Alternate legs. Count every lunge. Back knee kisses the floor.' },
   bridges:   { id: 'bridges',   name: 'Glute bridges',     unit: 'reps',    starter: 15, how: 'On your back, heels close, drive hips up and pause for a beat at the top.' },
   climbers:  { id: 'climbers',  name: 'Mountain climbers', unit: 'reps',    starter: 20, how: 'From a high plank, drive knees to chest. Count every knee.' },
@@ -14,12 +15,17 @@ export const EX = {
   wallsit:   { id: 'wallsit',   name: 'Wall sit',          unit: 'seconds', starter: 30, how: 'Back flat on a wall, thighs level, hands off your legs.' },
 };
 
-// The order exercises join the rotation.
-export const ORDER = ['pushups', 'squats', 'plank', 'lunges', 'bridges', 'climbers', 'deadbugs', 'burpees', 'hollow', 'wallsit'];
+// Rotation order. The first TUNING.startPool are in from day one;
+// each new stage adds TUNING.poolPerStage more.
+export const ORDER = ['pushups', 'squats', 'lunges', 'plank', 'dips', 'bridges', 'climbers', 'deadbugs', 'burpees', 'hollow', 'wallsit'];
 
 export const TUNING = {
-  unlockEvery: 30,   // consistent days before a new exercise joins the rotation
+  stageEvery: 30,    // consistent days before sessions grow by one exercise
+  maxPerDay: 3,      // most exercises in one morning
+  startPool: 6,      // exercises in the rotation on day one
+  poolPerStage: 2,   // new exercises that join at each stage
   testEvery: 30,     // days between fitness tests
+  testMax: 6,        // most exercises in one fitness test
   bonusOdds: 7,      // bonus round after the daily session: roughly 1 day in N
   encoreOdds: 10,    // optional second session later in the day: roughly 1 day in N
   encoreDelayHours: 4,
@@ -60,6 +66,10 @@ export const BANK = {
   ],
   greetingTestTomorrow: [
     'Fitness test tomorrow. Sleep well, drink water, and clear ten minutes. Today\'s work still counts.',
+  ],
+  greetingMissed: [
+    'You were not here yesterday. I noticed. The streak starts over; the hoard does not shrink. Begin again.',
+    'One empty morning. I have seen worse from better. What matters is that the gap stays one day wide.',
   ],
   greetingRest: [
     'Rest day. The streak is safe. Even dragons sleep on the hoard now and then.',

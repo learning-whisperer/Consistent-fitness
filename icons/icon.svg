@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#14110f"/>
-  <path d="M256 96c16 64 80 88 80 168a80 80 0 0 1-160 8c0-24 8-40 24-56 0 40 24 48 32 24 16-48-8-96 24-144z" fill="#ff6b35"/>
-  <path d="M256 250c8 26 34 36 34 68a34 34 0 0 1-68 3c0-10 4-17 10-24 0 17 10 20 14 10 6-20-4-37 10-57z" fill="#f2b84b"/>
-  <rect x="176" y="392" width="160" height="14" rx="7" fill="#f3ece4"/>
+  <defs><radialGradient id="i"><stop offset="0" stop-color="#fff1a8"/><stop offset=".5" stop-color="#ffc021"/><stop offset="1" stop-color="#e8470c"/></radialGradient>
+  <clipPath id="a"><path d="M66 256 Q256 96 446 256 Q256 416 66 256Z"/></clipPath></defs>
+  <rect width="512" height="512" fill="#ff5a26"/>
+  <g clip-path="url(#a)"><rect width="512" height="512" fill="#fff8e4"/><circle cx="256" cy="256" r="100" fill="url(#i)" stroke="#1a130e" stroke-width="8"/><ellipse cx="256" cy="256" rx="16" ry="80" fill="#1a130e"/><circle cx="294" cy="214" r="15" fill="#fff"/></g>
+  <path d="M66 256 Q256 96 446 256 Q256 416 66 256Z" fill="none" stroke="#1a130e" stroke-width="13" stroke-linejoin="round"/>
 </svg>

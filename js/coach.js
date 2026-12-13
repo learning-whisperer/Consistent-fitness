@@ -82,6 +82,7 @@ export function fallbackGreeting(ctx) {
   if (ctx.planKind === 'rest') return pick(BANK.greetingRest, seed);
   if (ctx.planKind === 'test') return pick(BANK.greetingTest, seed);
   if (ctx.daysToTest === 1) return pick(BANK.greetingTestTomorrow, seed);
+  if (ctx.missedYesterday) return pick(BANK.greetingMissed, seed);
   return pick(BANK.greeting, seed);
 }
 

@@ -1,6 +1,6 @@
 // Network first, so a change pushed from Claude Code shows up on the next open.
 // Falls back to the last good copy when the phone is offline.
-const CACHE = 'consistent-v1';
+const CACHE = 'consistent-v2';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
